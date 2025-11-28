@@ -1,0 +1,63 @@
+<section class="karaoke-hero relative isolate overflow-hidden">
+	<div class="pointer-events-none absolute inset-0 opacity-70">
+		<div class="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-rose-500/30 blur-[150px]"></div>
+		<div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-indigo-500/20 blur-[140px]"></div>
+	</div>
+
+	<div class="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-16">
+		<header class="space-y-4 pb-10 text-center lg:text-left">
+			<p class="text-sm font-semibold uppercase tracking-[0.5em] text-rose-200">Lyriclear</p>
+			<h1 class="text-4xl font-semibold text-white sm:text-5xl">Generate karaoke-ready lyrics in seconds</h1>
+			<p class="text-base text-slate-300 lg:text-lg">
+				Upload any MP3 or WAV, let Demucs remove the vocals, Whisper transcribe the words, and sing along with perfectly timed lyrics.
+			</p>
+			@if (error(); as detail) {
+				<div class="mx-auto max-w-3xl rounded-2xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-50 lg:mx-0">
+					{{ detail }}
+				</div>
+			}
+		</header>
+
+		<div class="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+			<div class="flex flex-col gap-8">
+				<app-upload-panel [uploading]="isUploading()" (fileSelected)="handleUpload($event)"></app-upload-panel>
+
+				<app-karaoke-player
+					[instrumentalUrl]="instrumentalUrl()"
+					[vocalsUrl]="vocalsUrl()"
+					[ready]="isReady()"
+					[currentTime]="currentTime()"
+					(timeChange)="handleTimeUpdate($event)"
+				></app-karaoke-player>
+
+				<app-lyrics-display
+					[segments]="lyrics()"
+					[currentTime]="currentTime()"
+					[metadata]="metadata()"
+				></app-lyrics-display>
+			</div>
+
+			<div class="flex flex-col gap-8">
+				<app-progress-panel [status]="status()" [jobId]="jobId()"></app-progress-panel>
+
+				<section class="rounded-3xl border border-white/5 bg-slate-900/70 p-6 text-sm text-slate-300 backdrop-blur">
+					<h4 class="mb-3 text-base font-semibold text-white">Workflow</h4>
+					<ol class="space-y-2 text-slate-400">
+						<li class="flex gap-2">
+							<span class="text-rose-300">1.</span>
+							Upload your audio and wait for Demucs to generate instrumental + vocal stems.
+						</li>
+						<li class="flex gap-2">
+							<span class="text-rose-300">2.</span>
+							Whisper transcribes the vocals with word-level timestamps to build karaoke JSON.
+						</li>
+						<li class="flex gap-2">
+							<span class="text-rose-300">3.</span>
+							Stream the instrumental, download the vocals, and follow the synced lyrics.
+						</li>
+					</ol>
+				</section>
+			</div>
+		</div>
+	</div>
+</section>
