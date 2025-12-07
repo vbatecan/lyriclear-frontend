@@ -1,3 +1,3 @@
 export const environment = {
-  baseUrl: "http://localhost:8080/api"
+  baseUrl: "http://192.168.254.106:8080/api"
 };

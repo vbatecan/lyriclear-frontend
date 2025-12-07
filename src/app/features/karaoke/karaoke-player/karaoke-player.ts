@@ -29,6 +29,18 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 
           <div class="flex flex-wrap items-center gap-3 text-sm text-slate-300">
             <span>Current time: {{ currentTime() | number:'1.0-1' }}s</span>
+
+            <button
+              class="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-rose-500 to-pink-500 px-4 py-2 text-xs font-semibold text-white transition hover:from-rose-600 hover:to-pink-600 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+              (click)="fullscreenToggle.emit()"
+              type="button"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+              </svg>
+              Fullscreen Karaoke
+            </button>
+
             @if (vocalsUrl(); as vocals) {
               <a
                 class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-1 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
@@ -62,6 +74,7 @@ export class KaraokePlayer {
   readonly currentTime = input(0);
 
   readonly timeChange = output<number>();
+  readonly fullscreenToggle = output<void>();
 
   protected handleTimeChange(event: Event): void {
     const element = event.target as HTMLAudioElement;

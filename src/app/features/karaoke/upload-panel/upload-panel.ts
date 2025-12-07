@@ -8,13 +8,18 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
       <header class="mb-4 flex flex-col gap-1">
         <p class="text-sm font-semibold uppercase tracking-[0.3em] text-rose-300">Step 1</p>
         <h2 class="text-2xl font-semibold text-white">Upload your track</h2>
-        <p class="text-sm text-slate-300">Supported formats: MP3 or WAV up to 80&nbsp;MB.</p>
+        <p class="text-sm text-slate-300">Supported formats: MP3, WAV, or OPUS up to 80&nbsp;MB.</p>
       </header>
 
       <label
         class="mb-4 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-rose-200/40 bg-slate-900/80 px-6 py-10 text-center transition hover:border-rose-400/70 hover:bg-slate-900"
       >
-        <input type="file" class="sr-only" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav" (change)="onFileSelected($event)" />
+        <input
+          type="file"
+          class="sr-only"
+          accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/opus,audio/ogg,application/ogg"
+          (change)="onFileSelected($event)"
+        />
         <div class="flex items-center gap-3 text-lg font-medium text-white">
           <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/20 text-rose-200">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor">

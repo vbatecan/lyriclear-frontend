@@ -1,4 +1,12 @@
 <section class="karaoke-hero relative isolate overflow-hidden">
+	@if (isFullscreen()) {
+		<app-fullscreen-lyrics
+			[segments]="lyrics()"
+			[currentTime]="currentTime()"
+			(exitFullscreen)="toggleFullscreen()"
+		></app-fullscreen-lyrics>
+	}
+
 	<div class="pointer-events-none absolute inset-0 opacity-70">
 		<div class="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-rose-500/30 blur-[150px]"></div>
 		<div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-indigo-500/20 blur-[140px]"></div>
@@ -9,7 +17,7 @@
 			<p class="text-sm font-semibold uppercase tracking-[0.5em] text-rose-200">Lyriclear</p>
 			<h1 class="text-4xl font-semibold text-white sm:text-5xl">Generate karaoke-ready lyrics in seconds</h1>
 			<p class="text-base text-slate-300 lg:text-lg">
-				Upload any MP3 or WAV, let Demucs remove the vocals, Whisper transcribe the words, and sing along with perfectly timed lyrics.
+				Upload any MP3, WAV, or OPUS track, let Demucs remove the vocals, Whisper transcribe the words, and sing along with perfectly timed lyrics.
 			</p>
 			@if (error(); as detail) {
 				<div class="mx-auto max-w-3xl rounded-2xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-50 lg:mx-0">
@@ -28,6 +36,7 @@
 					[ready]="isReady()"
 					[currentTime]="currentTime()"
 					(timeChange)="handleTimeUpdate($event)"
+					(fullscreenToggle)="toggleFullscreen()"
 				></app-karaoke-player>
 
 				<app-lyrics-display

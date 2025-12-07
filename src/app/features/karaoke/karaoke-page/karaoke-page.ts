@@ -4,6 +4,7 @@ import { catchError, startWith, switchMap } from 'rxjs/operators';
 
 import { LyricSegment, ProcessingStatus } from '../../../core/models/karaoke.models';
 import { KaraokeApi } from '../../../core/services/karaoke-api';
+import { FullscreenLyrics } from '../fullscreen-lyrics/fullscreen-lyrics';
 import { KaraokePlayer } from '../karaoke-player/karaoke-player';
 import { LyricsDisplay } from '../lyrics-display/lyrics-display';
 import { ProgressPanel } from '../progress-panel/progress-panel';
@@ -11,7 +12,7 @@ import { UploadPanel } from '../upload-panel/upload-panel';
 
 @Component({
   selector: 'app-karaoke-page',
-  imports: [UploadPanel, ProgressPanel, LyricsDisplay, KaraokePlayer],
+  imports: [UploadPanel, ProgressPanel, LyricsDisplay, KaraokePlayer, FullscreenLyrics],
   templateUrl: './karaoke-page.html',
   styleUrl: './karaoke-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +29,7 @@ export class KaraokePage {
   readonly metadata = signal<Record<string, unknown> | null>(null);
   readonly currentTime = signal(0);
   readonly error = signal<string | null>(null);
+  readonly isFullscreen = signal(false);
 
   readonly isReady = computed(() => this.status()?.stage === 'complete' && this.lyrics().length > 0);
   readonly instrumentalUrl = computed(() => {
@@ -41,6 +43,13 @@ export class KaraokePage {
 
   constructor() {
     this.destroyRef.onDestroy(() => this.stopPolling());
+
+    // Listen to fullscreen changes (including ESC key)
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        this.isFullscreen.set(false);
+      }
+    });
   }
 
   async handleUpload(file: File): Promise<void> {
@@ -60,6 +69,29 @@ export class KaraokePage {
 
   handleTimeUpdate(time: number): void {
     this.currentTime.set(time);
+  }
+
+  toggleFullscreen(): void {
+    if (!this.isFullscreen()) {
+      this.enterFullscreen();
+    } else {
+      this.exitFullscreen();
+    }
+  }
+
+  private enterFullscreen(): void {
+    const element = document.documentElement;
+    if (element.requestFullscreen) {
+      element.requestFullscreen();
+    }
+    this.isFullscreen.set(true);
+  }
+
+  private exitFullscreen(): void {
+    if (document.exitFullscreen && document.fullscreenElement) {
+      document.exitFullscreen();
+    }
+    this.isFullscreen.set(false);
   }
 
   private async startProcessing(jobId: string): Promise<void> {
