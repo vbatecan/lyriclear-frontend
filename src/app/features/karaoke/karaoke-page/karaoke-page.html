@@ -17,7 +17,7 @@
 			<p class="text-sm font-semibold uppercase tracking-[0.5em] text-rose-200">Lyriclear</p>
 			<h1 class="text-4xl font-semibold text-white sm:text-5xl">Generate karaoke-ready lyrics in seconds</h1>
 			<p class="text-base text-slate-300 lg:text-lg">
-				Upload any MP3, WAV, or OPUS track, let Demucs remove the vocals, Whisper transcribe the words, and sing along with perfectly timed lyrics.
+				Upload an MP3, WAV, or OPUS track and sing along with synchronized lyrics.
 			</p>
 			@if (error(); as detail) {
 				<div class="mx-auto max-w-3xl rounded-2xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-50 lg:mx-0">
@@ -58,7 +58,7 @@
 						</li>
 						<li class="flex gap-2">
 							<span class="text-rose-300">2.</span>
-							Whisper transcribes the vocals with word-level timestamps to build karaoke JSON.
+							Gemini transcribes the isolated vocals and timestamps each word.
 						</li>
 						<li class="flex gap-2">
 							<span class="text-rose-300">3.</span>

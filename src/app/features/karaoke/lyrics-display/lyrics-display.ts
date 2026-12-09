@@ -32,7 +32,7 @@ import { LyricSegment } from '../../../core/models/karaoke.models';
               {{ segment.start | number:'1.0-1' }}s — {{ segment.end | number:'1.0-1' }}s
             </p>
             <p class="mt-2 text-lg font-semibold text-white">
-              @for (word of segment.words; track word.start) {
+              @for (word of segment.words; track $index) {
                 <span
                   class="transition"
                   [class.text-rose-300]="isActiveWord(word.start, word.end)"

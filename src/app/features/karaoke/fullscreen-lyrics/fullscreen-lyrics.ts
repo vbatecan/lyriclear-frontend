@@ -41,7 +41,7 @@ interface DisplaySegment {
                 [class.pending]="item.role === 'active' && !item.isLive"
                 [attr.data-segment-id]="item.segment.start"
               >
-                @for (word of item.segment.words; track word.start) {
+                @for (word of item.segment.words; track $index) {
                   <span
                     class="word"
                     [class.highlighted]="item.isLive && isActiveWord(word.start, word.end)"
